@@ -11,7 +11,8 @@
             </div>
             <div class="flex flex-1 items-center justify-center">
                 <div class="w-full max-w-xs">
-                    <form action="{{ route('dashboard') }}" class="flex flex-col gap-6">
+                    <form method="POST" action="{{ route('loginAction') }}" class="flex flex-col gap-6">
+                        @csrf
                         <x-ui.field-group>
                             <div class="flex flex-col items-center gap-2 text-center">
                                 <h1 class="text-2xl font-bold">Login to your account</h1>

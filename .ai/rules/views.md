@@ -8,6 +8,10 @@ resources/views/
 │   ├── register.blade.php
 │   └── ...
 │
+├── dashboard/
+│   ├── index.blade.php
+│   └── ...
+│
 ├── components/
 │   ├── auth/
 │   │   └── layout.blade.php
@@ -15,11 +19,11 @@ resources/views/
 │   ├── block/
 │   │   └── ...
 │   │
+│   ├── layouts/
+│   │   └── app.blade.php
+│   │
 │   └── ui/
 │       └── ...
-│
-├── layouts/
-│   └── app.blade.php
 │
 └── welcome.blade.php
 
@@ -36,6 +40,18 @@ Examples:
 - `reset-password.blade.php`
 
 Do not put reusable UI components here.
+
+### dashboard/
+
+Contains authenticated application pages (post-login).
+
+Examples:
+- `index.blade.php`
+- `settings.blade.php`
+
+Not an auth concern — do not nest this under `auth/`, even though it's
+reached right after logging in. Reusable dashboard sections (stat cards,
+activity feed) belong in `components/block/`, not here.
 
 ### components/auth/
 
@@ -72,13 +88,18 @@ Examples:
 - profile section
 - summary section
 
-### layouts/
+### components/layouts/
 
-Contains application-level layouts.
+Contains application-level layouts, used via `<x-layouts.app>`.
 
 Examples:
 - `app.blade.php`
 - `guest.blade.php`
+
+Must live under `components/`, not a top-level `layouts/` directory —
+Blade's `<x-...>` component tags only resolve paths under
+`resources/views/components/`. A layout placed outside `components/`
+cannot be referenced with `<x-layouts.app>`.
 
 ## General Principle
 
