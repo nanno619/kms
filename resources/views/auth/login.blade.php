@@ -11,40 +11,42 @@
             </div>
             <div class="flex flex-1 items-center justify-center">
                 <div class="w-full max-w-xs">
-                    <form class="flex flex-col gap-6">
+                    <form action="{{ route('dashboard') }}" class="flex flex-col gap-6">
                         <x-ui.field-group>
-                            <div class="flex flex-col items-center gap-1 text-center">
+                            <div class="flex flex-col items-center gap-2 text-center">
                                 <h1 class="text-2xl font-bold">Login to your account</h1>
-                                <p class="text-muted-foreground text-sm text-balance">
+                                <p class="text-muted-foreground text-sm">
                                     Enter your email below to login to your account
                                 </p>
                             </div>
                             <x-ui.field>
-                                <x-ui.field-label for="email">Email</x-ui.field-label>
-                                <x-ui.input id="email" type="email" placeholder="m@example.com" required />
+                                <x-ui.field-label for="email">Email<span
+                                        class="text-destructive">*</span></x-ui.field-label>
+                                <x-ui.input id="email" type="email" placeholder="m@example.com">
+                                    <x-slot:leading><x-lucide-mail /></x-slot:leading>
+                                </x-ui.input>
                             </x-ui.field>
                             <x-ui.field>
                                 <div class="flex items-center">
-                                    <x-ui.field-label for="password">Password</x-ui.field-label>
-                                    <a href="#" class="ml-auto text-sm underline-offset-4 hover:underline">
+                                    <x-ui.field-label for="password">Password<span
+                                            class="text-destructive">*</span></x-ui.field-label>
+                                    <a href="{{ route('forgot-password') }}"
+                                        class="ml-auto text-sm underline-offset-4 hover:underline">
                                         Forgot your password?
                                     </a>
                                 </div>
-                                <x-ui.input id="password" type="password" required />
+                                <x-ui.input id="password" type="password" placeholder="********">
+                                    <x-slot:leading><x-lucide-lock /></x-slot:leading>
+                                </x-ui.input>
+                            </x-ui.field>
+                            <x-ui.field orientation="horizontal">
+                                <x-ui.checkbox id="field-terms" />
+                                <x-ui.field-content>
+                                    <x-ui.field-label for="field-terms">Remember me for 30 days</x-ui.field-label>
+                                </x-ui.field-content>
                             </x-ui.field>
                             <x-ui.field>
                                 <x-ui.button type="submit">Login</x-ui.button>
-                            </x-ui.field>
-                            <x-ui.field-separator>Or continue with</x-ui.field-separator>
-                            <x-ui.field>
-                                <x-ui.button variant="outline" type="button">
-                                    <x-brand.github />
-                                    Login with GitHub
-                                </x-ui.button>
-                                <x-ui.field-description class="text-center">
-                                    Don't have an account?
-                                    <a href="#" class="underline underline-offset-4">Sign up</a>
-                                </x-ui.field-description>
                             </x-ui.field>
                         </x-ui.field-group>
                     </form>
