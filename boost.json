@@ -1,0 +1,21 @@
+{
+    "agents": [
+        "claude_code",
+        "cursor"
+    ],
+    "cloud": false,
+    "guidelines": true,
+    "mcp": true,
+    "nightwatch": false,
+    "packages": [
+        "anousss007/blatui"
+    ],
+    "sail": false,
+    "skills": [
+        "infer-conventions",
+        "laravel-best-practices",
+        "pest-testing",
+        "tailwindcss-development",
+        "blatui-development"
+    ]
+}
